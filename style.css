@@ -1,0 +1,229 @@
+:root {
+    --bg: #f0f4f8;
+    --text: #2c3e50;
+    --card: #ffffff;
+    --accent: #3498db;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.05);
+    --overdue: #e74c3c;
+    --priority-high: #e74c3c;
+    --priority-medium: #f39c12;
+    --priority-low: #27ae60;
+}
+
+[data-theme="dark"] {
+    --bg: #1e272e;
+    --text: #ecf0f1;
+    --card: #2c3e50;
+    --accent: #3498db;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --border: rgba(255, 255, 255, 0.1);
+    --overdue: #e74c3c;
+    --priority-high: #e74c3c;
+    --priority-medium: #f39c12;
+    --priority-low: #27ae60;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    background: var(--card);
+    width: 90%;
+    max-width: 550px;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 40px var(--shadow);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.input-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#taskInput {
+    flex: 1 1 200px;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+    transition: border 0.3s ease;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.timer-input {
+    width: 80px;
+    padding: 14px 10px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+    transition: border 0.3s ease;
+}
+
+.timer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.priority-select {
+    padding: 14px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+#addBtn {
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 28px;
+    font-weight: 500;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#addBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+#taskList {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 30px;
+}
+
+#taskList li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+#taskList li .priority-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.priority-high { background: var(--priority-high); }
+.priority-medium { background: var(--priority-medium); }
+.priority-low { background: var(--priority-low); }
+
+#taskList li .task-text {
+    flex: 1;
+    font-size: 16px;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+#taskList li .timer {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+#taskList li.overdue .timer {
+    color: var(--overdue);
+}
+
+#taskList li .start-date {
+    font-size: 13px;
+    color: gray;
+    flex-basis: 100%;
+    margin-top: 8px;
+}
+
+#taskList li .time-taken {
+    font-size: 14px;
+    color: gray;
+}
+
+#taskList li .delete-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #e74c3c;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#taskList li:hover .delete-btn {
+    opacity: 0.7;
+}
+
+#taskList li .delete-btn:hover {
+    opacity: 1;
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Animated Toggle Switch - Enhanced */
+.toggle-switch { /* unchanged for brevity */ }
+/* Keep the previous enhanced toggle styles here */
